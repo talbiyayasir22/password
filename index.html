@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form with Eye Toggle</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 340px;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 40px 12px 36px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    .field input:focus {
+      border-color: #6c63ff;
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.2);
+      outline: none;
+    }
+
+    /* Left-side icon */
+    .field .left-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    /* Right-side toggle button */
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: #555;
+    }
+
+    .toggle-btn.hidden {
+      display: none;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: #6c63ff;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background: #5548e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <!-- Username -->
+    <div class="field">
+      <span class="left-icon">👤</span>
+      <input type="text" id="username" placeholder="Username">
+    </div>
+
+    <!-- Password -->
+    <div class="field">
+      <span class="left-icon">🔒</span>
+      <input type="password" id="password" placeholder="Password">
+
+      <button id="toggleBtn" class="toggle-btn hidden" type="button">
+        <!-- Eye open -->
+        <svg id="eyeOpen" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+
+        <!-- Eye closed -->
+        <svg id="eyeClosed" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.94 17.94A10.94 10.94 0 0112 19c-7 0-11-7-11-7a19.95 19.95 0 014.5-5.14"></path>
+          <path d="M6.1 6.1A10.94 10.94 0 0112 5c7 0 11 7 11 7a19.95 19.95 0 01-2.2 3.01"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Login button -->
+    <button class="login-btn">Login</button>
+  </div>
+
+  <script>
+    const pwd = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const eyeOpen = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
+
+    function updateIconVisibility() {
+      if (pwd.value.length === 0) {
+        toggleBtn.classList.add('hidden');
+      } else {
+        toggleBtn.classList.remove('hidden');
+      }
+    }
+
+    function updateEyeIcon() {
+      if (pwd.type === 'password') {
+        eyeClosed.style.display = 'block';
+        eyeOpen.style.display = 'none';
+      } else {
+        eyeClosed.style.display = 'none';
+        eyeOpen.style.display = 'block';
+      }
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      pwd.type = (pwd.type === 'password') ? 'text' : 'password';
+      updateEyeIcon();
+      pwd.focus();
+      const len = pwd.value.length;
+      pwd.setSelectionRange(len, len);
+    });
+
+    pwd.addEventListener('input', () => {
+      updateIconVisibility();
+      updateEyeIcon();
+    });
+
+    updateIconVisibility();
+    updateEyeIcon();
+  </script>
+</body>
+</html>
